@@ -1,7 +1,5 @@
 # TransFuser UI V2
 
-![demo](docs/demo.gif)
-
 A Pygame dashboard that runs the released
 [TransFuser](https://github.com/autonomousvision/transfuser) ensemble on a
 live CARLA **0.9.16** server (Windows / RTX 5090 / Python 3.12) and
@@ -14,21 +12,14 @@ on a modern stack. Every patch is documented in [CHANGES.md](CHANGES.md).
 
 ## Layout
 
-```
-+----------------------+----------------------------------+----------------------+
-|                      |                                  |                      |
-|   EGO SPEED          |                                  |   LIDAR  BEV         |
-|   THROTTLE           |                                  |   (32 x 32 m,        |
-|   BRAKE              |        CHASE  VIEW  +  HUD       |    height-coloured)  |
-|   STEER              |        (3rd-person rear)         |                      |
-|   WORLD COUNTS       |                                  +----------------------+
-|                      |                                  |                      |
-|                      |                                  |   FRONT  RGB         |
-|   t=  s   FPS        |                                  |   (model input)      |
-|                      |                                  |                      |
-+----------------------+----------------------------------+----------------------+
-       280 px wide               800 px wide                       520 px wide
-```
+![demo](docs/demo.gif)
+
+A three-column dashboard:
+
+- **Left (280 px)** — ego speed, throttle, brake, steer, NPC counts
+- **Center (800 px)** — third-person chase view with throttle/brake/steer HUD
+- **Right top (520 × 450)** — LiDAR BEV (32 × 32 m, height-coloured)
+- **Right bottom (520 × 450)** — front RGB (the camera fed to the model)
 
 The four panels are driven by a single `state` dict assembled each tick
 from `CarlaClient` and `TransFuserInference`.
