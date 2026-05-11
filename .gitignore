@@ -30,3 +30,10 @@ transfuser/.git/
 # Local helper outputs
 *.png
 !docs/**/*.png
+
+# Source videos (only the rendered docs/demo.gif is committed)
+*.mp4
+*.mov
+*.avi
+*.webm
+*.mkv

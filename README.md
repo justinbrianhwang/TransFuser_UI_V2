@@ -1,4 +1,6 @@
-# TransFuser × CARLA 0.9.16 Live UI
+# TransFuser UI V2
+
+![demo](docs/demo.gif)
 
 A Pygame dashboard that runs the released
 [TransFuser](https://github.com/autonomousvision/transfuser) ensemble on a
