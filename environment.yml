@@ -1,0 +1,50 @@
+name: transfuser_ui
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  # CARLA 0.9.16's Python wheel only ships for cp312-win_amd64, which forces
+  # Python 3.12. Everything below was bumped to a 3.12-compatible version
+  # (TransFuser's original requirements pinned Py3.7 / torch 1.12 — incompatible).
+  - python=3.12
+  - pip
+  - pip:
+      # Torch on Windows. Target = RTX 5090 (Blackwell, sm_120). That arch
+      # is only supported in torch 2.7+ with CUDA 12.8 wheels, so do NOT
+      # downgrade these pins.
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch>=2.7
+      - torchvision>=0.22
+      # Core scientific / vision deps used by the TransFuser model + UI.
+      - numpy>=1.26,<2.0
+      - opencv-python>=4.8
+      - pillow>=10.0
+      - scikit-image>=0.22
+      - shapely>=2.0
+      - networkx>=3.0
+      - timm>=0.9.16
+      - einops>=0.7
+      - omegaconf>=2.3
+      - filelock
+      - tqdm
+      - PyYAML
+      - tabulate
+      - ephem
+      - h5py
+      - matplotlib>=3.8
+      # UI runtime
+      - pygame>=2.5
+      # Transitive deps pulled in via TransFuser's leaderboard / scenario_runner.
+      # The upstream requirements.txt pinned ancient versions that don't build
+      # on Py 3.12, so we ask for latest-compatible.
+      - py-trees>=2.2
+      - dictor
+      - six
+      - simple-watchdog-timer
+      - py-cpuinfo
+      - ujson
+      - tqdm
+      # CARLA Python wheel — install via the helper command in scripts/setup_env.ps1
+      # (we cannot encode a Windows absolute path portably here).

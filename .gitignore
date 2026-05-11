@@ -1,0 +1,32 @@
+# Python / build artefacts
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+.env/
+*.egg
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Captured run logs and debug images
+run*.log
+*_utf8.log
+*_panel_preview.png
+
+# Pretrained checkpoints — too large for git (multi-GB)
+# Users should follow README §Setup step 4 to download them.
+checkpoints/
+
+# Vendored upstream's own git metadata (we ship the source files, not its git
+# history). Delete this directory or rename if you want to track upstream
+# changes via a submodule instead.
+transfuser/.git/
+
+# Local helper outputs
+*.png
+!docs/**/*.png
